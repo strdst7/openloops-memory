@@ -15,13 +15,13 @@ A lightweight memory layer for OpenLoops agents.
 - Published with GitHub Actions and npm provenance
 
 ## Installation
-
+```
 npm install @strdst7/openloops-memory
-
+```
 ## Quick Start
 
 ```ts
-import { MemoryStore } from "openloops-memory";
+import { MemoryStore } from "@strdst7/openloops-memory";
 
 const memory = new MemoryStore();
 
