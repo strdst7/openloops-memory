@@ -1,19 +1,38 @@
 {
-  "name": "openloops-memory",
+  "name": "@strdst7/openloops-memory",
   "version": "0.1.0",
   "description": "Persistent memory storage for OpenLoops agents",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup src/index.ts --format esm,cjs --dts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
-  "keywords": ["openloops", "memory", "ai", "agents"],
+  "keywords": [
+    "openloops",
+    "memory",
+    "ai",
+    "agents",
+    "typescript"
+  ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/strdst7/openloops-memory.git"
+  },
+  "bugs": {
+    "url": "https://github.com/strdst7/openloops-memory/issues"
+  },
+  "homepage": "https://github.com/strdst7/openloops-memory#readme",
   "devDependencies": {
     "@types/node": "^24.0.0",
     "tsup": "^9.0.0",
