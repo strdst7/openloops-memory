@@ -2,17 +2,17 @@
 
 A lightweight memory layer for OpenLoops agents.
 
-openloops-memory helps agents retain user preferences, facts, and context between interactions. It provides a simple typed API for storing memories, retrieving relevant information, and building conversation context for AI agents.
+Store, recall, and manage conversational memory for AI agents built with OpenLoops. The package provides a simple, fully typed API for retaining user preferences, facts, and context across interactions.
 
 ## Features
 
-- Store memories with categories
-- Recall memories by keyword
-- Retrieve recent memories
-- Delete stored memories
-- Generate agent context strings
-- Fully typed TypeScript API
-- Zero runtime dependencies
+- 🧠 Store memories with categories
+- 🔍 Recall memories using keyword search
+- 🕒 Retrieve recent memories
+- 🗑️ Delete stored memories
+- 📦 Zero runtime dependencies
+- 🔒 Fully typed TypeScript API
+- ⚡ Lightweight and framework-agnostic
 
 ## Installation
 
@@ -20,7 +20,7 @@ openloops-memory helps agents retain user preferences, facts, and context betwee
 npm install openloops-memory
 ```
 
-## Usage
+## Quick Start
 
 ```ts
 import { MemoryStore } from "openloops-memory";
@@ -29,78 +29,70 @@ const memory = new MemoryStore();
 
 await memory.remember({
   category: "preference",
-  content: "User prefers TypeScript"
+  content: "User prefers TypeScript",
 });
 
-await memory.remember({
-  category: "location",
-  content: "User is based in Kuala Lumpur"
-});
+const memories = await memory.recall("typescript");
 
-const results = await memory.recall("typescript");
-
-console.log(results);
+console.log(memories);
 ```
-
-## Building Agent Context
-
-```ts
-const context = memory.buildContext();
-
-console.log(context);
-```
-
-Output:
-
-```text
-[preference] User prefers TypeScript
-[location] User is based in Kuala Lumpur
-```
-
-This context can be injected into prompts before sending them to an LLM.
 
 ## API
 
 ### remember()
 
+Store a memory.
+
 ```ts
 await memory.remember({
   category: "fact",
-  content: "User prefers TypeScript"
+  content: "User is based in Kuala Lumpur",
 });
 ```
 
 ### recall()
 
+Retrieve memories matching a keyword.
+
 ```ts
-await memory.recall("typescript");
+const results = await memory.recall("kuala lumpur");
 ```
 
 ### recent()
 
+Get the most recently stored memories.
+
 ```ts
-await memory.recent(10);
+const recent = await memory.recent(10);
 ```
 
 ### delete()
+
+Delete a memory by ID.
 
 ```ts
 await memory.delete(id);
 ```
 
-### buildContext()
+## Example
 
 ```ts
-const context = memory.buildContext();
+const memory = new MemoryStore();
+
+await memory.remember({
+  category: "preference",
+  content: "User prefers TypeScript",
+});
+
+await memory.remember({
+  category: "location",
+  content: "User is based in Kuala Lumpur",
+});
+
+const preferences = await memory.recall("typescript");
+
+console.log(preferences);
 ```
-
-Returns:
-
-```text
-[category] memory content
-```
-
-for all stored memories.
 
 ## Development
 
@@ -109,74 +101,6 @@ npm install
 npm run typecheck
 npm test
 npm run build
-```
-
-## License
-
-MIT
-
-
-Persistent in-memory storage for OpenLoops agents.
-
-## Features
-
-- Remember facts
-- Recall memories by keyword
-- Retrieve recent memories
-- Delete stored memories
-- Fully typed TypeScript API
-- Zero runtime dependencies
-
-## Installation
-
-```bash
-npm install openloops-memory
-```
-
-## Usage
-
-```ts
-import { MemoryStore } from "openloops-memory";
-
-const memory = new MemoryStore();
-
-await memory.remember({
-  category: "fact",
-  content: "User likes TypeScript"
-});
-
-const results = await memory.recall("typescript");
-
-console.log(results);
-```
-
-## API
-
-### remember(
-
-```ts
-await memory.remember({
-  category: "fact",
-  content: "User prefers TypeScript"
-});
-```
-
-### recall()
-
-```ts
-await memory.recall("typescript");
-```
-
-### recent()
-
-```ts
-await memory.recent(10);
-```
-
-### delete()
-
-```ts
-await memory.delete(id);
 ```
 
 ## License
