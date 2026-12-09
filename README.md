@@ -2,17 +2,17 @@
 
 A lightweight memory layer for OpenLoops agents.
 
-Store, recall, and manage conversational memory for AI agents with a simple, fully typed TypeScript API.
+`openloops-memory` provides a simple, fully typed API for storing, retrieving, and managing conversational memory within OpenLoops-based agent workflows. It is designed to help agents retain user preferences, facts, and contextual information across interactions while remaining lightweight and dependency-free.
 
 ## Features
 
-- Store memories with categories
-- Recall memories by keyword
-- Retrieve recent memories
-- Delete stored memories
+- Structured memory storage with categories
+- Keyword-based memory retrieval
+- Recent memory access
+- Memory deletion by identifier
+- TypeScript-first API
 - Zero runtime dependencies
-- TypeScript-first design
-- Published with npm provenance
+- Published with GitHub Actions and npm provenance
 
 ## Installation
 
@@ -20,7 +20,7 @@ Store, recall, and manage conversational memory for AI agents with a simple, ful
 npm install openloops-memory
 ```
 
-## Usage
+## Quick Start
 
 ```ts
 import { MemoryStore } from "openloops-memory";
@@ -37,14 +37,14 @@ await memory.remember({
   content: "User is based in Kuala Lumpur",
 });
 
-const results = await memory.recall("typescript");
+const memories = await memory.recall("typescript");
 
-console.log(results);
+console.log(memories);
 ```
 
 ## API
 
-### remember()
+### `remember()`
 
 Store a memory.
 
@@ -55,25 +55,25 @@ await memory.remember({
 });
 ```
 
-### recall()
+### `recall()`
 
-Search memories by keyword.
+Retrieve memories matching a search term.
 
 ```ts
 const memories = await memory.recall("typescript");
 ```
 
-### recent()
+### `recent()`
 
-Get the most recently stored memories.
+Return the most recently stored memories.
 
 ```ts
 const recent = await memory.recent(10);
 ```
 
-### delete()
+### `delete()`
 
-Delete a memory by ID.
+Remove a memory by its identifier.
 
 ```ts
 await memory.delete(id);
