@@ -17,7 +17,7 @@ A lightweight memory layer for OpenLoops agents.
 ## Installation
 
 ```bash
-npm install openloops-memory
+npm install @strdst7/openloops-memory
 ```
 
 ## Quick Start
