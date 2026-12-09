@@ -2,17 +2,17 @@
 
 A lightweight memory layer for OpenLoops agents.
 
-Store, recall, and manage conversational memory for AI agents built with OpenLoops. The package provides a simple, fully typed API for retaining user preferences, facts, and context across interactions.
+Store, recall, and manage conversational memory for AI agents with a simple, fully typed TypeScript API.
 
 ## Features
 
-- 🧠 Store memories with categories
-- 🔍 Recall memories using keyword search
-- 🕒 Retrieve recent memories
-- 🗑️ Delete stored memories
-- 📦 Zero runtime dependencies
-- 🔒 Fully typed TypeScript API
-- ⚡ Lightweight and framework-agnostic
+- Store memories with categories
+- Recall memories by keyword
+- Retrieve recent memories
+- Delete stored memories
+- Zero runtime dependencies
+- TypeScript-first design
+- Published with npm provenance
 
 ## Installation
 
@@ -20,7 +20,7 @@ Store, recall, and manage conversational memory for AI agents built with OpenLoo
 npm install openloops-memory
 ```
 
-## Quick Start
+## Usage
 
 ```ts
 import { MemoryStore } from "openloops-memory";
@@ -32,9 +32,14 @@ await memory.remember({
   content: "User prefers TypeScript",
 });
 
-const memories = await memory.recall("typescript");
+await memory.remember({
+  category: "location",
+  content: "User is based in Kuala Lumpur",
+});
 
-console.log(memories);
+const results = await memory.recall("typescript");
+
+console.log(results);
 ```
 
 ## API
@@ -46,16 +51,16 @@ Store a memory.
 ```ts
 await memory.remember({
   category: "fact",
-  content: "User is based in Kuala Lumpur",
+  content: "User prefers TypeScript",
 });
 ```
 
 ### recall()
 
-Retrieve memories matching a keyword.
+Search memories by keyword.
 
 ```ts
-const results = await memory.recall("kuala lumpur");
+const memories = await memory.recall("typescript");
 ```
 
 ### recent()
@@ -72,26 +77,6 @@ Delete a memory by ID.
 
 ```ts
 await memory.delete(id);
-```
-
-## Example
-
-```ts
-const memory = new MemoryStore();
-
-await memory.remember({
-  category: "preference",
-  content: "User prefers TypeScript",
-});
-
-await memory.remember({
-  category: "location",
-  content: "User is based in Kuala Lumpur",
-});
-
-const preferences = await memory.recall("typescript");
-
-console.log(preferences);
 ```
 
 ## Development
